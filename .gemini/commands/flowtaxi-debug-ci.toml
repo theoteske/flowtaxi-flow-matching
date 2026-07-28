@@ -1,0 +1,17 @@
+description = "Diagnose a CI or local quality failure."
+
+prompt = """
+Diagnose this CI/local failure:
+{{args}}
+
+Use GEMINI.md and PRD.md.
+
+Steps:
+1. Identify the failing command.
+2. Inspect only relevant files.
+3. Explain likely root cause.
+4. Propose the smallest fix.
+5. Apply the fix only if safe.
+6. Run the targeted failing command if feasible.
+7. Summarize the result.
+"""

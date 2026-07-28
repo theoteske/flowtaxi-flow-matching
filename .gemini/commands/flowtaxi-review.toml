@@ -1,0 +1,17 @@
+description = "Review the current diff for correctness, architecture, tests, and security."
+
+prompt = """
+Review the current uncommitted changes for FlowTaxi.
+
+Focus on:
+1. PRD compliance
+2. Architecture-boundary violations
+3. ML/data leakage issues
+4. API contract correctness
+5. Pydantic validation strictness
+6. Test coverage
+7. Security/secrets/large-file risks
+8. Reproducibility and DVC/W&B hygiene
+
+Do not modify files. Provide prioritized findings and concrete fixes.
+"""

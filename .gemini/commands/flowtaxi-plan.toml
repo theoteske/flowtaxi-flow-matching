@@ -1,0 +1,18 @@
+description = "Plan the next FlowTaxi task without modifying files."
+
+prompt = """
+Read GEMINI.md, PRD.md, TASKS.md, and the relevant repository files.
+
+Task or area:
+{{args}}
+
+Produce a concise implementation plan only. Do not modify files.
+
+Include:
+1. Current understanding
+2. Relevant PRD constraints
+3. Files likely to change
+4. Acceptance criteria
+5. Targeted validation commands
+6. Risks or open questions
+"""

@@ -1,0 +1,106 @@
+# FlowTaxi Task Board
+
+This is the working implementation tracker for Gemini-assisted development.
+
+`PRD.md` remains the source of truth. This file is a lightweight execution ledger, not a replacement for the PRD.
+
+Status legend:
+
+- `[ ]` not started
+- `[~]` in progress
+- `[x]` done
+- `[!]` blocked or needs human decision
+
+## Phase 0 — Bootstrap and Tooling
+
+- [ ] Create repository skeleton.
+- [ ] Add `pyproject.toml` with uv-managed extras.
+- [ ] Add `.env.example`.
+- [ ] Add `.gitignore`, `.dockerignore`, `.dvcignore`.
+- [ ] Add pre-commit config.
+- [ ] Add Makefile.
+- [ ] Initialize DVC.
+- [ ] Add initial CI workflow.
+
+## Phase 1 — Data Pipeline
+
+- [ ] Implement TLC trip download.
+- [ ] Implement taxi zone download.
+- [ ] Validate coordinate-level columns.
+- [ ] Implement geospatial preprocessing.
+- [ ] Implement Manhattan filtering.
+- [ ] Implement temporal train/val/test split.
+- [ ] Fit train-only coordinate normalizer.
+- [ ] Save processed parquet, normalizer, reference points, and stats.
+- [ ] Add preprocessing tests.
+
+## Phase 2 — ML Core
+
+- [ ] Implement hour conditioning.
+- [ ] Implement vector field network.
+- [ ] Implement ODE solvers.
+- [ ] Implement dataset/dataloader.
+- [ ] Implement EMA.
+- [ ] Implement training loop.
+- [ ] Save model as `safetensors`.
+- [ ] Save metadata with hashes.
+- [ ] Add ML unit tests.
+
+## Phase 3 — Evaluation
+
+- [ ] Implement sliced Wasserstein distance.
+- [ ] Implement H3 Jensen-Shannon divergence.
+- [ ] Implement top-k hotspot recall.
+- [ ] Implement Gaussian baseline.
+- [ ] Implement KDE baseline.
+- [ ] Generate evaluation figures.
+- [ ] Write `reports/metrics.json`.
+
+## Phase 4 — API Serving
+
+- [ ] Implement settings.
+- [ ] Implement coordinate normalizer.
+- [ ] Implement model registry.
+- [ ] Implement serving schemas.
+- [ ] Implement FastAPI app factory and lifespan.
+- [ ] Implement `/health`.
+- [ ] Implement `/ready`.
+- [ ] Implement `/api/v1/metadata`.
+- [ ] Implement `/api/v1/generate`.
+- [ ] Implement `/api/v1/reference`.
+- [ ] Add API contract tests.
+
+## Phase 5 — Streamlit UI
+
+- [ ] Implement metadata fetch.
+- [ ] Implement controls and quality presets.
+- [ ] Implement cached trajectory generation.
+- [ ] Implement client-side time slider frame selection.
+- [ ] Implement generated-vs-actual toggle.
+- [ ] Add performance panel.
+- [ ] Add technical expander.
+
+## Phase 6 — Docker, CI/CD, Deployment
+
+- [ ] Add API Dockerfile.
+- [ ] Add Streamlit Dockerfile.
+- [ ] Add Docker Compose.
+- [ ] Add deploy workflow.
+- [ ] Configure GCP Artifact Registry.
+- [ ] Configure Workload Identity Federation.
+- [ ] Deploy API to Cloud Run.
+- [ ] Deploy UI to Cloud Run.
+- [ ] Run smoke tests.
+- [ ] Benchmark latency.
+
+## Phase 7 — Portfolio Polish
+
+- [ ] Finalize README.
+- [ ] Add model card.
+- [ ] Add data card.
+- [ ] Add demo GIF.
+- [ ] Add W&B report link.
+- [ ] Add live demo link.
+- [ ] Add API docs link.
+- [ ] Fill real metric tables.
+- [ ] Fill real latency tables.

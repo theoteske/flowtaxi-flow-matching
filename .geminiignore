@@ -1,0 +1,68 @@
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.jsonl
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Git and tool internals
+.git/
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+
+# W&B local run data
+wandb/
+
+# Large/generated data artifacts
+data/raw/**
+!data/raw/.gitkeep
+data/external/**
+!data/external/.gitkeep
+data/interim/**
+!data/interim/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+
+# Production model artifacts are DVC-managed, not Gemini context
+models/production/**
+!models/production/.gitkeep
+
+# Reports and generated media
+reports/figures/**
+reports/**/*.html
+reports/*.csv
+docs/assets/*.gif
+docs/assets/*.mp4
+docs/assets/*.png
+
+# Docker/build artifacts
+*.tar
+*.tar.gz
+*.zip
+dist/
+build/
+*.egg-info/
+
+# Notebooks/checkpoints
+.ipynb_checkpoints/
+
+# Gemini/Antigravity local state
+.gemini/cache/
+.gemini/tmp/
+.gemini/settings.local.json
+.antigravity/

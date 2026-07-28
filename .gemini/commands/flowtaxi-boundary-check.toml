@@ -1,0 +1,15 @@
+description = "Check FlowTaxi architecture boundaries."
+
+prompt = """
+Check repository architecture boundaries.
+
+Verify:
+- No FastAPI or Streamlit imports under src/flowtaxi/ml.
+- Streamlit app does not import PyTorch or flowtaxi.ml.
+- API loads model through lifespan/model registry.
+- UI time slider selects local frames and does not regenerate trajectories.
+- Production serving uses safetensors, not pickle.
+- CI tests do not require production artifacts.
+
+Do not modify files unless explicitly asked. Report findings and suggested fixes.
+"""

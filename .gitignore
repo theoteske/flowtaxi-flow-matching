@@ -25,3 +25,9 @@ reports/**/*.html
 
 # Notebooks should be cleaned before commit
 .ipynb_checkpoints/
+
+# Gemini/Antigravity local-only state
+.gemini/settings.local.json
+.gemini/cache/
+.gemini/tmp/
+.antigravity/
