@@ -38,7 +38,7 @@ data/interim/**
 data/processed/**
 !data/processed/.gitkeep
 
-# Production model artifacts are DVC-managed, not Gemini context
+# Production model artifacts are DVC-managed
 models/production/**
 !models/production/.gitkeep
 
@@ -61,8 +61,9 @@ build/
 # Notebooks/checkpoints
 .ipynb_checkpoints/
 
-# Gemini/Antigravity local state
-.gemini/cache/
-.gemini/tmp/
-.gemini/settings.local.json
-.antigravity/
+# Antigravity local state
+.antigravity/cache/
+.antigravity/tmp/
+.antigravity/settings.local.json
+.antigravity/state/
+.antigravity/logs/

@@ -28,4 +28,4 @@ Important invariants:
 - Train on normalized projected coordinates.
 - Use cyclic hour conditioning.
 - Preserve solver API shape: returned trajectory should be `(frames, n_samples, 2)`.
-- Keep model loading for production in `src/flowtaxi/serving/model_registry.py`, not here.
+- Keep production model loading in `src/flowtaxi/serving/model_registry.py`, not here.
