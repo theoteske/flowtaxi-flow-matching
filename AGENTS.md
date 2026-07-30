@@ -80,6 +80,7 @@ Prefer `uv run ...` and Makefile targets.
 
 ```bash
 make setup
+make format
 make lint
 make type
 make test

@@ -498,6 +498,10 @@ setup:
 	uv run pre-commit install --hook-type pre-push
 	uv run pre-commit install --hook-type post-checkout
 
+format:
+	uv run ruff check --fix src services apps tests scripts
+	uv run ruff format src services apps tests scripts
+
 lint:
 	uv run ruff check src services apps tests scripts
 	uv run ruff format --check src services apps tests scripts

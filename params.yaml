@@ -1,0 +1,64 @@
+data:
+  source: tlc_yellow_gps
+  year: 2015
+  month: 1
+  trip_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2015-01.parquet
+  zones_url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
+
+  borough: Manhattan
+  weekdays_only: true
+  demo_default_hour: 18
+  allow_zone_sampling_fallback: false
+
+  bbox_lonlat:
+    min_lon: -74.05
+    max_lon: -73.70
+    min_lat: 40.55
+    max_lat: 40.90
+
+  projected_crs: EPSG:32618
+
+  max_train_points: 500000
+  max_val_points: 50000
+  max_test_points: 50000
+  reference_points_per_hour: 2000
+
+  seed: 42
+
+model:
+  data_dim: 2
+  condition:
+    enabled: true
+    type: hour
+    condition_dim: 2
+    hour_emb_dim: 32
+
+  time_emb_dim: 128
+  spatial_fourier_features: 16
+  spatial_fourier_scale: 4.0
+  hidden_dim: 256
+  num_residual_blocks: 4
+
+train:
+  epochs: 200
+  batch_size: 4096
+  lr: 0.0003
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  ema_decay: 0.999
+  val_every: 5
+  num_workers: 2
+  compile: false
+  hour_balanced_batches: true
+
+sample:
+  default_solver: midpoint
+  default_steps: 48
+  high_quality_solver: rk4
+  high_quality_steps: 64
+  n_eval_samples_per_hour: 10000
+
+eval:
+  h3_resolution: 9
+  sliced_wasserstein_projections: 256
+  eval_hours: [0, 8, 12, 18, 23]

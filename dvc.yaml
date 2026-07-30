@@ -1,0 +1,90 @@
+stages:
+  download:
+    cmd: >
+      uv run flowtaxi-download
+      --params-file params.yaml
+      --raw-dir data/raw
+      --external-dir data/external
+    params:
+      - data.year
+      - data.month
+      - data.trip_url
+      - data.zones_url
+    outs:
+      - data/raw/tlc_tripdata.parquet
+      - data/external/taxi_zones.zip
+
+  preprocess:
+    cmd: >
+      uv run flowtaxi-preprocess
+      --params-file params.yaml
+      --raw-path data/raw/tlc_tripdata.parquet
+      --zones-zip data/external/taxi_zones.zip
+      --out-path data/processed/taxi_points.parquet
+      --normalizer-path models/production/normalizer.json
+      --reference-path models/production/reference_points.parquet
+      --stats-path reports/data_stats.json
+    deps:
+      - data/raw/tlc_tripdata.parquet
+      - data/external/taxi_zones.zip
+      - src/flowtaxi/data/preprocess_taxi.py
+      - src/flowtaxi/data/schema.py
+    params:
+      - data
+    outs:
+      - data/processed/taxi_points.parquet
+      - models/production/normalizer.json
+      - models/production/reference_points.parquet
+    metrics:
+      - reports/data_stats.json:
+          cache: false
+
+  train:
+    cmd: >
+      uv run flowtaxi-train
+      --params-file params.yaml
+      --data-path data/processed/taxi_points.parquet
+      --model-dir models/production
+      --history-path reports/training_history.csv
+    deps:
+      - data/processed/taxi_points.parquet
+      - models/production/normalizer.json
+      - src/flowtaxi/ml
+    params:
+      - model
+      - train
+    outs:
+      - models/production/model.safetensors
+      - models/production/metadata.json
+
+  evaluate:
+    cmd: >
+      uv run flowtaxi-evaluate
+      --params-file params.yaml
+      --data-path data/processed/taxi_points.parquet
+      --model-dir models/production
+      --metrics-path reports/metrics.json
+      --figures-dir reports/figures
+    deps:
+      - data/processed/taxi_points.parquet
+      - models/production/model.safetensors
+      - models/production/metadata.json
+      - models/production/normalizer.json
+      - src/flowtaxi/ml/evaluate.py
+      - src/flowtaxi/ml/metrics.py
+    params:
+      - sample
+      - eval
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    outs:
+      - reports/figures
+
+plots:
+  - Loss Curve:
+      x: epoch
+      y:
+        reports/training_history.csv:
+          - train_loss
+          - val_loss
