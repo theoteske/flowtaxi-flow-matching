@@ -1,8 +1,8 @@
 data:
   source: tlc_yellow_gps
-  year: 2015
+  year: 2010
   month: 1
-  trip_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2015-01.parquet
+  trip_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2010-01.parquet
   zones_url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
 
   borough: Manhattan

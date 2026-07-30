@@ -261,7 +261,11 @@ def _read_zone_fallback_candidates(raw_path: Path, params: DataPipelineParams) -
 def _load_manhattan_zones(zones_zip: Path, borough: str) -> Any:
     geopandas = import_optional_dependency("geopandas", extra="train")
 
-    zones = geopandas.read_file(f"zip://{zones_zip.resolve()}")
+    zip_uri = f"zip://{zones_zip.resolve()}!taxi_zones"
+    try:
+        zones = geopandas.read_file(zip_uri)
+    except Exception:
+        zones = geopandas.read_file(f"zip://{zones_zip.resolve()}")
 
     normalized_columns = [normalize_column_name(str(column)) for column in zones.columns]
     if len(set(normalized_columns)) != len(normalized_columns):

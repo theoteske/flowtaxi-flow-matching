@@ -1,0 +1,85 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: "uv run flowtaxi-download --params-file params.yaml --raw-dir data/raw --external-dir
+      data/external\n"
+    params:
+      params.yaml:
+        data.month: 1
+        data.trip_url:
+          https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2010-01.parquet
+        data.year: 2010
+        data.zones_url:
+          https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
+    outs:
+    - path: data/external/taxi_zones.zip
+      hash: md5
+      md5: 06c63faa34f0bf832c86e37fcde13594
+      size: 1022574
+    - path: data/raw/tlc_tripdata.parquet
+      hash: md5
+      md5: 10f413120b5ed00d58b150dacee7db03
+      size: 515402953
+  preprocess:
+    cmd: "uv run flowtaxi-preprocess --params-file params.yaml --raw-path data/raw/tlc_tripdata.parquet
+      --zones-zip data/external/taxi_zones.zip --out-path data/processed/taxi_points.parquet
+      --normalizer-path models/production/normalizer.json --reference-path models/production/reference_points.parquet
+      --stats-path reports/data_stats.json\n"
+    deps:
+    - path: data/external/taxi_zones.zip
+      hash: md5
+      md5: 06c63faa34f0bf832c86e37fcde13594
+      size: 1022574
+    - path: data/raw/tlc_tripdata.parquet
+      hash: md5
+      md5: 10f413120b5ed00d58b150dacee7db03
+      size: 515402953
+    - path: src/flowtaxi/data/preprocess_taxi.py
+      hash: md5
+      md5: 59d7eae21316a2dead5fce6b54dd2002
+      size: 26434
+    - path: src/flowtaxi/data/schema.py
+      hash: md5
+      md5: b84ac8ee630cda3ac21cd93d7718ba78
+      size: 7783
+    params:
+      params.yaml:
+        data:
+          source: tlc_yellow_gps
+          year: 2010
+          month: 1
+          trip_url:
+            https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2010-01.parquet
+          zones_url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
+          borough: Manhattan
+          weekdays_only: true
+          demo_default_hour: 18
+          allow_zone_sampling_fallback: false
+          bbox_lonlat:
+            min_lon: -74.05
+            max_lon: -73.7
+            min_lat: 40.55
+            max_lat: 40.9
+          projected_crs: EPSG:32618
+          max_train_points: 500000
+          max_val_points: 50000
+          max_test_points: 50000
+          reference_points_per_hour: 2000
+          seed: 42
+    outs:
+    - path: data/processed/taxi_points.parquet
+      hash: md5
+      md5: 9fbf788fc3d8d2ff96fdde1c273d191f
+      size: 25505700
+    - path: models/production/normalizer.json
+      hash: md5
+      md5: 2b4ef52817d820dc4892f61da1aae346
+      size: 307
+    - path: models/production/reference_points.parquet
+      hash: md5
+      md5: 03022d6cd47904204d2d422d3c3028a3
+      size: 676342
+    - path: reports/data_stats.json
+      hash: md5
+      md5: d402f1b9c8db891609fb67573d6f4c2a
+      size: 2353
