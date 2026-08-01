@@ -13,26 +13,26 @@ Status legend:
 
 ## Phase 0 — Bootstrap and Tooling
 
-- [ ] Create repository skeleton.
-- [ ] Add `pyproject.toml` with uv-managed extras.
-- [ ] Add `.env.example`.
-- [ ] Add `.gitignore`, `.dockerignore`, `.dvcignore`.
-- [ ] Add pre-commit config.
-- [ ] Add Makefile.
-- [ ] Initialize DVC.
+- [x] Create repository skeleton.
+- [x] Add `pyproject.toml` with uv-managed extras.
+- [x] Add `.env.example`.
+- [x] Add `.gitignore`, `.dockerignore`, `.dvcignore`.
+- [x] Add pre-commit config.
+- [x] Add Makefile.
+- [x] Initialize DVC.
 - [ ] Add initial CI workflow.
 
 ## Phase 1 — Data Pipeline
 
-- [ ] Implement TLC trip download.
-- [ ] Implement taxi zone download.
-- [ ] Validate coordinate-level columns.
-- [ ] Implement geospatial preprocessing.
-- [ ] Implement Manhattan filtering.
-- [ ] Implement temporal train/val/test split.
-- [ ] Fit train-only coordinate normalizer.
-- [ ] Save processed parquet, normalizer, reference points, and stats.
-- [ ] Add preprocessing tests.
+- [x] Implement TLC trip download.
+- [x] Implement taxi zone download.
+- [x] Validate coordinate-level columns.
+- [x] Implement geospatial preprocessing.
+- [x] Implement Manhattan filtering.
+- [x] Implement temporal train/val/test split.
+- [x] Fit train-only coordinate normalizer.
+- [x] Save processed parquet, normalizer, reference points, and stats.
+- [x] Add preprocessing tests.
 
 ## Phase 2 — ML Core
 

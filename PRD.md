@@ -551,7 +551,7 @@ Use historical coordinate-level NYC TLC yellow taxi data, not modern zone-ID-onl
 Recommended primary source:
 
 ```text
-https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2015-01.parquet
+https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2010-01.parquet
 ```
 
 Also use the taxi zone shapefile:
@@ -560,7 +560,7 @@ Also use the taxi zone shapefile:
 https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
 ```
 
-Why 2015?
+Why 2010?
 
 - Coordinate-era TLC records contain actual drop-off longitude/latitude.
 - Modern TLC files generally contain `DOLocationID`, not raw GPS coordinates.
@@ -582,9 +582,9 @@ Create `params.yaml`.
 ```yaml
 data:
   source: tlc_yellow_gps
-  year: 2015
+  year: 2010
   month: 1
-  trip_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2015-01.parquet
+  trip_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2010-01.parquet
   zones_url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
 
   borough: Manhattan
@@ -1376,7 +1376,7 @@ Create `models/production/metadata.json`.
 {
   "model_type": "conditional_rectified_flow",
   "conditioned_on": ["weekday_hour"],
-  "data_source": "NYC TLC Yellow Taxi 2015-01 coordinate-level records",
+  "data_source": "NYC TLC Yellow Taxi 2010-01 coordinate-level records",
   "model_config": {
     "data_dim": 2,
     "condition_dim": 2,
@@ -2950,13 +2950,13 @@ Create `docs/data_card.md`.
 Include:
 
 - Dataset source: NYC TLC yellow taxi trip records.
-- Month: January 2015.
+- Month: January 2010.
 - Coordinate-level historical records.
 - Geographic scope: Manhattan drop-offs.
 - Conditioning variable: weekday drop-off hour.
 - Splitting strategy: temporal split by drop-off date.
 - Known limitations:
-  - historical 2015 yellow taxi data,
+  - historical 2010 yellow taxi data,
   - not current demand,
   - excludes ride-hail,
   - models spatial distribution only,
