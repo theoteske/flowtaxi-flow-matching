@@ -111,7 +111,7 @@ class TaxiDropoffDataset(Dataset[TaxiSample]):
     def __getitem__(self, index: int) -> TaxiSample:
         idx = int(index)
         return {
-            "x": torch.as_tensor(self._x[idx], dtype=torch.float32),
+            "x": torch.tensor(self._x[idx], dtype=torch.float32),
             "dropoff_hour": torch.tensor(int(self._hours[idx]), dtype=torch.long),
         }
 
