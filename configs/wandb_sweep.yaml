@@ -1,16 +1,47 @@
+program: scripts/run_wandb_sweep_trial.py
+
+command:
+  - ${env}
+  - uv
+  - run
+  - python
+  - ${program}
+  - ${args}
+
 method: bayes
+run_cap: 30
+
 metric:
   name: eval/test_swd_mean
   goal: minimize
 
 parameters:
+  # Search-budget overrides to make the sweep cheaper than final training
+  train.epochs:
+    value: 80
+  train.val_every:
+    value: 10
+  data.max_train_points:
+    value: 200000
+  data.max_val_points:
+    value: 30000
+  sample.n_eval_samples_per_hour:
+    value: 3000
+  eval.sliced_wasserstein_projections:
+    value: 128
+
+  # Actual hyperparameters to tune
   train.lr:
     values: [0.001, 0.0003, 0.0001]
+
   model.hidden_dim:
     values: [128, 256, 512]
+
   model.num_residual_blocks:
     values: [3, 4, 6]
+
   train.batch_size:
     values: [2048, 4096]
+
   model.spatial_fourier_features:
     values: [0, 16, 32]
