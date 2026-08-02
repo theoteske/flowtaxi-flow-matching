@@ -41,7 +41,7 @@ Status legend:
 - [x] Implement ODE solvers.
 - [x] Implement dataset/dataloader.
 - [x] Implement EMA.
-- [~] Implement training loop.
+- [x] Implement training loop.
 - [~] Save model as `safetensors`.
 - [~] Save metadata with hashes.
 - [x] Add ML unit tests.

@@ -1,0 +1,16 @@
+method: bayes
+metric:
+  name: eval/test_swd_mean
+  goal: minimize
+
+parameters:
+  train.lr:
+    values: [0.001, 0.0003, 0.0001]
+  model.hidden_dim:
+    values: [128, 256, 512]
+  model.num_residual_blocks:
+    values: [3, 4, 6]
+  train.batch_size:
+    values: [2048, 4096]
+  model.spatial_fourier_features:
+    values: [0, 16, 32]

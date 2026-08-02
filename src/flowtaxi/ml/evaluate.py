@@ -21,6 +21,8 @@ from torch import nn
 from flowtaxi.ml.metrics import (
     h3_jensen_shannon_divergence,
     lonlat_to_h3_cells,
+    sample_gaussian_baseline,
+    sample_kde_baseline,
     sliced_wasserstein_distance,
     top_k_hotspot_recall,
 )
@@ -351,6 +353,24 @@ def run_evaluation(
             resolution=config.h3_resolution,
         )
 
+        # Gaussian Baseline Samples
+        gaussian_norm = sample_gaussian_baseline(
+            data.x_norm,
+            n_samples=config.n_eval_samples_per_hour,
+            seed=config.seed + hour,
+        )
+        gaussian_lonlat = normalizer.normalized_to_lonlat(gaussian_norm)
+        gaussian_h3 = lonlat_to_h3_cells(gaussian_lonlat, resolution=config.h3_resolution)
+
+        # KDE Baseline Samples
+        kde_norm = sample_kde_baseline(
+            data.x_norm,
+            n_samples=config.n_eval_samples_per_hour,
+            seed=config.seed + hour,
+        )
+        kde_lonlat = normalizer.normalized_to_lonlat(kde_norm)
+        kde_h3 = lonlat_to_h3_cells(kde_lonlat, resolution=config.h3_resolution)
+
         metrics = {
             "swd": sliced_wasserstein_distance(
                 data.x_norm,
@@ -360,6 +380,22 @@ def run_evaluation(
             ),
             "h3_jsd": h3_jensen_shannon_divergence(real_h3, generated_h3),
             "top20_h3_recall": top_k_hotspot_recall(real_h3, generated_h3, k=20),
+            "gaussian_swd": sliced_wasserstein_distance(
+                data.x_norm,
+                gaussian_norm,
+                n_projections=config.swd_projections,
+                seed=config.seed,
+            ),
+            "gaussian_h3_jsd": h3_jensen_shannon_divergence(real_h3, gaussian_h3),
+            "gaussian_top20_h3_recall": top_k_hotspot_recall(real_h3, gaussian_h3, k=20),
+            "kde_swd": sliced_wasserstein_distance(
+                data.x_norm,
+                kde_norm,
+                n_projections=config.swd_projections,
+                seed=config.seed,
+            ),
+            "kde_h3_jsd": h3_jensen_shannon_divergence(real_h3, kde_h3),
+            "kde_top20_h3_recall": top_k_hotspot_recall(real_h3, kde_h3, k=20),
         }
         per_hour[hour] = metrics
 
@@ -385,6 +421,18 @@ def run_evaluation(
         "test_swd_mean": _mean_metric(per_hour, "swd"),
         "test_h3_jsd_mean": _mean_metric(per_hour, "h3_jsd"),
         "top20_h3_recall_mean": _mean_metric(per_hour, "top20_h3_recall"),
+        "baselines": {
+            "gaussian": {
+                "test_swd_mean": _mean_metric(per_hour, "gaussian_swd"),
+                "test_h3_jsd_mean": _mean_metric(per_hour, "gaussian_h3_jsd"),
+                "top20_h3_recall_mean": _mean_metric(per_hour, "gaussian_top20_h3_recall"),
+            },
+            "kde": {
+                "test_swd_mean": _mean_metric(per_hour, "kde_swd"),
+                "test_h3_jsd_mean": _mean_metric(per_hour, "kde_h3_jsd"),
+                "top20_h3_recall_mean": _mean_metric(per_hour, "kde_top20_h3_recall"),
+            },
+        },
         "eval_hours": sorted(per_hour),
         "per_hour": {str(hour): metrics for hour, metrics in sorted(per_hour.items())},
         "model_sha256": model_sha,

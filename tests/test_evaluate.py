@@ -231,6 +231,7 @@ def test_run_evaluation_end_to_end(tmp_path: Path) -> None:
         "test_swd_mean",
         "test_h3_jsd_mean",
         "top20_h3_recall_mean",
+        "baselines",
         "eval_hours",
         "per_hour",
         "model_sha256",
@@ -242,3 +243,8 @@ def test_run_evaluation_end_to_end(tmp_path: Path) -> None:
     ]
     for key in expected_keys:
         assert key in metrics_payload
+
+    baselines = metrics_payload["baselines"]
+    assert "gaussian" in baselines and "kde" in baselines
+    assert "test_swd_mean" in baselines["gaussian"]
+    assert "test_swd_mean" in baselines["kde"]

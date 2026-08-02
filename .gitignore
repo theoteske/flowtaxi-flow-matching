@@ -32,3 +32,6 @@ reports/**/*.html
 .antigravity/settings.local.json
 .antigravity/state/
 .antigravity/logs/
+
+# Weights and biases
+wandb/
