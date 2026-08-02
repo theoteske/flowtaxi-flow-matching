@@ -396,6 +396,8 @@ def run_training(
     model_dir: Path,
     history_path: Path,
     disable_wandb: bool = False,
+    wandb_run: Any | None = None,
+    finish_wandb: bool = True,
 ) -> None:
     params = load_params(params_file)
     model_config = parse_model_config(params)
@@ -456,7 +458,7 @@ def run_training(
     )
     ema = ExponentialMovingAverage(model, decay=train_config.ema_decay).to(device)
 
-    run = _init_wandb(params, disabled=disable_wandb)
+    run = wandb_run if wandb_run is not None else _init_wandb(params, disabled=disable_wandb)
 
     global_step = 0
     history_rows: list[dict[str, int | float | None]] = []
@@ -593,7 +595,8 @@ def run_training(
         summary["model_sha256"] = model_sha
         summary["normalizer_sha256"] = normalizer_sha
 
-    _finish_wandb(run)
+    if finish_wandb:
+        _finish_wandb(run)
 
     typer.echo(f"Saved model to {model_path}")
     typer.echo(f"Saved metadata to {metadata_path}")

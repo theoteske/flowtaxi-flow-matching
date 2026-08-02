@@ -35,3 +35,4 @@ reports/**/*.html
 
 # Weights and biases
 wandb/
+runs/

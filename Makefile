@@ -17,7 +17,7 @@ lint:
 	uv run ruff format --check src services apps tests scripts
 
 type:
-	uv run mypy src services tests
+	uv run mypy src services tests scripts
 
 test:
 	uv run pytest
