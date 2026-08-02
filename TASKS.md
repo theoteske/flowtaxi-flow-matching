@@ -36,25 +36,25 @@ Status legend:
 
 ## Phase 2 — ML Core
 
-- [ ] Implement hour conditioning.
-- [ ] Implement vector field network.
-- [ ] Implement ODE solvers.
-- [ ] Implement dataset/dataloader.
-- [ ] Implement EMA.
-- [ ] Implement training loop.
-- [ ] Save model as `safetensors`.
-- [ ] Save metadata with hashes.
-- [ ] Add ML unit tests.
+- [x] Implement hour conditioning.
+- [x] Implement vector field network.
+- [x] Implement ODE solvers.
+- [x] Implement dataset/dataloader.
+- [x] Implement EMA.
+- [~] Implement training loop.
+- [~] Save model as `safetensors`.
+- [~] Save metadata with hashes.
+- [x] Add ML unit tests.
 
 ## Phase 3 — Evaluation
 
-- [ ] Implement sliced Wasserstein distance.
-- [ ] Implement H3 Jensen-Shannon divergence.
-- [ ] Implement top-k hotspot recall.
-- [ ] Implement Gaussian baseline.
-- [ ] Implement KDE baseline.
-- [ ] Generate evaluation figures.
-- [ ] Write `reports/metrics.json`.
+- [x] Implement sliced Wasserstein distance.
+- [x] Implement H3 Jensen-Shannon divergence.
+- [x] Implement top-k hotspot recall.
+- [x] Implement Gaussian baseline.
+- [x] Implement KDE baseline.
+- [~] Generate evaluation figures.
+- [~] Write `reports/metrics.json`.
 
 ## Phase 4 — API Serving
 
