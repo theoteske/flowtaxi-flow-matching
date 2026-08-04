@@ -1,0 +1,88 @@
+{
+  "baselines": {
+    "gaussian": {
+      "test_h3_jsd_mean": 0.18068273302009827,
+      "test_swd_mean": 0.14307987686674228,
+      "top20_h3_recall_mean": 0.24
+    },
+    "kde": {
+      "test_h3_jsd_mean": 0.13263331133567763,
+      "test_swd_mean": 0.06155840669224115,
+      "top20_h3_recall_mean": 0.42000000000000004
+    }
+  },
+  "eval_hours": [
+    0,
+    8,
+    12,
+    18,
+    23
+  ],
+  "h3_resolution": 9,
+  "model_sha256": "86737e027424ac58c8f3df1facbd5435c537e1dd8854c58754c55f1185b27567",
+  "n_eval_samples_per_hour": 10000,
+  "per_hour": {
+    "0": {
+      "gaussian_h3_jsd": 0.23884854603195504,
+      "gaussian_swd": 0.22559037806071802,
+      "gaussian_top20_h3_recall": 0.1,
+      "h3_jsd": 0.09107715930216294,
+      "kde_h3_jsd": 0.18980303195017928,
+      "kde_swd": 0.07847339524460858,
+      "kde_top20_h3_recall": 0.15,
+      "swd": 0.07891498176428037,
+      "top20_h3_recall": 0.45
+    },
+    "12": {
+      "gaussian_h3_jsd": 0.14813671615272186,
+      "gaussian_swd": 0.08711772020742,
+      "gaussian_top20_h3_recall": 0.45,
+      "h3_jsd": 0.056096145354692054,
+      "kde_h3_jsd": 0.1151202275896681,
+      "kde_swd": 0.05467507059907774,
+      "kde_top20_h3_recall": 0.45,
+      "swd": 0.05525238844699238,
+      "top20_h3_recall": 0.6
+    },
+    "18": {
+      "gaussian_h3_jsd": 0.15970239548390025,
+      "gaussian_swd": 0.09904916062392612,
+      "gaussian_top20_h3_recall": 0.15,
+      "h3_jsd": 0.04207966023353682,
+      "kde_h3_jsd": 0.10814610393633597,
+      "kde_swd": 0.04840104301733892,
+      "kde_top20_h3_recall": 0.25,
+      "swd": 0.027249587392639277,
+      "top20_h3_recall": 0.6
+    },
+    "23": {
+      "gaussian_h3_jsd": 0.18487304130163215,
+      "gaussian_swd": 0.17222498939198053,
+      "gaussian_top20_h3_recall": 0.0,
+      "h3_jsd": 0.051704411331431305,
+      "kde_h3_jsd": 0.13086735904089183,
+      "kde_swd": 0.06313238788520048,
+      "kde_top20_h3_recall": 0.35,
+      "swd": 0.06958717314255476,
+      "top20_h3_recall": 0.55
+    },
+    "8": {
+      "gaussian_h3_jsd": 0.17185296613028211,
+      "gaussian_swd": 0.1314171360496668,
+      "gaussian_top20_h3_recall": 0.5,
+      "h3_jsd": 0.053296960997039275,
+      "kde_h3_jsd": 0.11922983416131297,
+      "kde_swd": 0.06311013671498007,
+      "kde_top20_h3_recall": 0.9,
+      "swd": 0.06497129757176709,
+      "top20_h3_recall": 0.9
+    }
+  },
+  "sliced_wasserstein_projections": 256,
+  "solver": "midpoint",
+  "steps": 48,
+  "test_h3_jsd_mean": 0.05885086744377248,
+  "test_swd_mean": 0.05919508566364677,
+  "top20_h3_recall_mean": 0.6200000000000001,
+  "wandb_run_url": "https://wandb.ai/theo-teske-umn/flowtaxi-flow-matching/runs/c8s7vb5k"
+}

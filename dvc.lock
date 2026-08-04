@@ -83,3 +83,110 @@ stages:
       hash: md5
       md5: d402f1b9c8db891609fb67573d6f4c2a
       size: 2353
+  train:
+    cmd: "uv run flowtaxi-train --params-file params.yaml --data-path data/processed/taxi_points.parquet
+      --model-dir models/production --history-path reports/training_history.csv\n"
+    deps:
+    - path: data/processed/taxi_points.parquet
+      hash: md5
+      md5: 9fbf788fc3d8d2ff96fdde1c273d191f
+      size: 25505700
+    - path: models/production/normalizer.json
+      hash: md5
+      md5: 2b4ef52817d820dc4892f61da1aae346
+      size: 307
+    - path: src/flowtaxi/ml
+      hash: md5
+      md5: e67162c3328dd19ae4aece7a2e7e4025.dir
+      size: 191767
+      nfiles: 23
+    params:
+      params.yaml:
+        model:
+          data_dim: 2
+          condition:
+            enabled: true
+            type: hour
+            condition_dim: 2
+            hour_emb_dim: 32
+          time_emb_dim: 128
+          spatial_fourier_features: 16
+          spatial_fourier_scale: 4.0
+          hidden_dim: 512
+          num_residual_blocks: 6
+        train:
+          epochs: 200
+          batch_size: 2048
+          lr: 0.0003
+          weight_decay: 0.0001
+          grad_clip_norm: 1.0
+          ema_decay: 0.999
+          val_every: 5
+          num_workers: 2
+          compile: false
+          hour_balanced_batches: true
+    outs:
+    - path: models/production/metadata.json
+      hash: md5
+      md5: 6c11052794681df0a71e5f9f0c10f568
+      size: 879
+    - path: models/production/model.safetensors
+      hash: md5
+      md5: f476b9797cc2f46f51919db818e3702d
+      size: 13860528
+  evaluate:
+    cmd: "uv run flowtaxi-evaluate --params-file params.yaml --data-path data/processed/taxi_points.parquet
+      --model-dir models/production --metrics-path reports/metrics.json --figures-dir
+      reports/figures\n"
+    deps:
+    - path: data/processed/taxi_points.parquet
+      hash: md5
+      md5: 9fbf788fc3d8d2ff96fdde1c273d191f
+      size: 25505700
+    - path: models/production/metadata.json
+      hash: md5
+      md5: 6c11052794681df0a71e5f9f0c10f568
+      size: 879
+    - path: models/production/model.safetensors
+      hash: md5
+      md5: f476b9797cc2f46f51919db818e3702d
+      size: 13860528
+    - path: models/production/normalizer.json
+      hash: md5
+      md5: 2b4ef52817d820dc4892f61da1aae346
+      size: 307
+    - path: src/flowtaxi/ml/evaluate.py
+      hash: md5
+      md5: 089b89a64686e452a9ac476b092fd3f7
+      size: 15845
+    - path: src/flowtaxi/ml/metrics.py
+      hash: md5
+      md5: ce942a9c1030dfbfb91d5dbdf0efb1f3
+      size: 7457
+    params:
+      params.yaml:
+        eval:
+          h3_resolution: 9
+          sliced_wasserstein_projections: 256
+          eval_hours:
+          - 0
+          - 8
+          - 12
+          - 18
+          - 23
+        sample:
+          default_solver: midpoint
+          default_steps: 48
+          high_quality_solver: rk4
+          high_quality_steps: 64
+          n_eval_samples_per_hour: 10000
+    outs:
+    - path: reports/figures
+      hash: md5
+      md5: 1de596f8e2bb096a2342022483f25df6.dir
+      size: 1140803
+      nfiles: 5
+    - path: reports/metrics.json
+      hash: md5
+      md5: 36d89a67e293658b45c2df4c98891351
+      size: 2665

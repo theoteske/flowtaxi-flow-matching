@@ -42,8 +42,8 @@ Status legend:
 - [x] Implement dataset/dataloader.
 - [x] Implement EMA.
 - [x] Implement training loop.
-- [~] Save model as `safetensors`.
-- [~] Save metadata with hashes.
+- [x] Save model as `safetensors`.
+- [x] Save metadata with hashes.
 - [x] Add ML unit tests.
 
 ## Phase 3 — Evaluation
@@ -53,8 +53,8 @@ Status legend:
 - [x] Implement top-k hotspot recall.
 - [x] Implement Gaussian baseline.
 - [x] Implement KDE baseline.
-- [~] Generate evaluation figures.
-- [~] Write `reports/metrics.json`.
+- [x] Generate evaluation figures.
+- [x] Write `reports/metrics.json`.
 
 ## Phase 4 — API Serving
 
