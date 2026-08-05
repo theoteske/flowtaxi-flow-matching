@@ -60,7 +60,7 @@ Status legend:
 
 - [ ] Implement settings.
 - [x] Implement coordinate normalizer.
-- [ ] Implement model registry.
+- [x] Implement model registry.
 - [x] Implement serving schemas.
 - [ ] Implement FastAPI app factory and lifespan.
 - [ ] Implement `/health`.
