@@ -59,9 +59,9 @@ Status legend:
 ## Phase 4 — API Serving
 
 - [ ] Implement settings.
-- [ ] Implement coordinate normalizer.
+- [x] Implement coordinate normalizer.
 - [ ] Implement model registry.
-- [ ] Implement serving schemas.
+- [x] Implement serving schemas.
 - [ ] Implement FastAPI app factory and lifespan.
 - [ ] Implement `/health`.
 - [ ] Implement `/ready`.
