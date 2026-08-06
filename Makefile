@@ -40,7 +40,7 @@ api:
 	uv run uvicorn services.api.main:app --host 0.0.0.0 --port 8080 --reload
 
 ui:
-	uv run streamlit run apps/streamlit_app/app.py
+	ARROW_DEFAULT_MEMORY_POOL=system OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES uv run streamlit run apps/streamlit_app/app.py
 
 benchmark:
 	uv run python scripts/benchmark_api.py --api-url $${FLOWTAXI_API_URL:-http://localhost:8080}

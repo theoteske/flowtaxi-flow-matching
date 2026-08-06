@@ -72,13 +72,13 @@ Status legend:
 
 ## Phase 5 — Streamlit UI
 
-- [ ] Implement metadata fetch.
-- [ ] Implement controls and quality presets.
-- [ ] Implement cached trajectory generation.
-- [ ] Implement client-side time slider frame selection.
-- [ ] Implement generated-vs-actual toggle.
-- [ ] Add performance panel.
-- [ ] Add technical expander.
+- [x] Implement metadata fetch.
+- [x] Implement controls and quality presets.
+- [x] Implement cached trajectory generation.
+- [x] Implement client-side time slider frame selection.
+- [x] Implement generated-vs-actual toggle.
+- [x] Add performance panel.
+- [x] Add technical expander.
 
 ## Phase 6 — Docker, CI/CD, Deployment
 
