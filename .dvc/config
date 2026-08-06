@@ -1,5 +1,7 @@
 [core]
     autostage = true
-    remote = localremote
+    remote = gcsremote
 ['remote "localremote"']
     url = ../../flowtaxi-dvc-store
+['remote "gcsremote"']
+    url = gs://flowtaxi-flow-matching-flowtaxi-dvc
