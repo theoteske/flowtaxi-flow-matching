@@ -1,0 +1,163 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+env:
+  REGION: us-central1
+  GAR_REPOSITORY: flowtaxi
+  API_SERVICE: flowtaxi-api
+  UI_SERVICE: flowtaxi-ui
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python
+        run: uv python install "${{ env.PYTHON_VERSION }}"
+
+      - name: Install DVC
+        run: uv sync --extra ops --frozen
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Pull production model artifacts
+        run: |
+          uv run dvc pull -r gcsremote models/production
+          test -s models/production/model.safetensors
+          test -s models/production/metadata.json
+          test -s models/production/normalizer.json
+          test -s models/production/reference_points.parquet
+
+      - name: Configure Docker auth
+        run: gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+
+      - name: Build and push API image
+        run: |
+          API_IMAGE="${REGION}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${GAR_REPOSITORY}/api:${GITHUB_SHA}"
+          docker build -f docker/api.Dockerfile -t "${API_IMAGE}" .
+          docker push "${API_IMAGE}"
+          echo "API_IMAGE=${API_IMAGE}" >> "${GITHUB_ENV}"
+
+      - name: Deploy API to Cloud Run
+        run: |
+          gcloud run deploy "${API_SERVICE}" \
+            --image "${API_IMAGE}" \
+            --region "${REGION}" \
+            --platform managed \
+            --allow-unauthenticated \
+            --memory 2Gi \
+            --cpu 2 \
+            --concurrency 4 \
+            --max-instances 3 \
+            --timeout 60 \
+            --port 8080 \
+            --set-env-vars "FLOWTAXI_APP_ENV=prod,FLOWTAXI_MODEL_DIR=/app/models/production,FLOWTAXI_TORCH_NUM_THREADS=2"
+
+      - name: Get API URL
+        run: |
+          API_URL="$(gcloud run services describe "${API_SERVICE}" \
+            --region "${REGION}" \
+            --format='value(status.url)')"
+          echo "FLOWTAXI_API_URL=${API_URL}" >> "${GITHUB_ENV}"
+
+      - name: Smoke test API health and readiness
+        run: |
+          curl --fail --show-error --silent --retry 6 --retry-delay 10 --retry-all-errors \
+            "${FLOWTAXI_API_URL}/health"
+          curl --fail --show-error --silent --retry 6 --retry-delay 10 --retry-all-errors \
+            "${FLOWTAXI_API_URL}/ready"
+
+      - name: Smoke test API generation
+        run: |
+          curl --fail --show-error --silent --retry 3 --retry-delay 5 --retry-all-errors \
+            --output /tmp/flowtaxi-generate.json \
+            -X POST "${FLOWTAXI_API_URL}/api/v1/generate" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "target_hour": 18,
+              "solver": "euler",
+              "n_samples": 50,
+              "steps": 8,
+              "trajectory_stride": 2,
+              "seed": 123
+            }'
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          payload = json.loads(Path("/tmp/flowtaxi-generate.json").read_text())
+          assert payload["metadata"]["n_samples"] == 50
+          assert payload["metadata"]["steps_computed"] == 8
+          assert len(payload["trajectory"]) >= 2
+          assert len(payload["trajectory"][0]) == 50
+          PY
+
+      - name: Build and push UI image
+        run: |
+          UI_IMAGE="${REGION}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${GAR_REPOSITORY}/ui:${GITHUB_SHA}"
+          docker build -f docker/streamlit.Dockerfile -t "${UI_IMAGE}" .
+          docker push "${UI_IMAGE}"
+          echo "UI_IMAGE=${UI_IMAGE}" >> "${GITHUB_ENV}"
+
+      - name: Deploy UI to Cloud Run
+        run: |
+          gcloud run deploy "${UI_SERVICE}" \
+            --image "${UI_IMAGE}" \
+            --region "${REGION}" \
+            --platform managed \
+            --allow-unauthenticated \
+            --memory 1Gi \
+            --cpu 1 \
+            --concurrency 20 \
+            --max-instances 2 \
+            --timeout 60 \
+            --port 8080 \
+            --set-env-vars "FLOWTAXI_API_URL=${FLOWTAXI_API_URL}"
+
+      - name: Get UI URL
+        run: |
+          UI_URL="$(gcloud run services describe "${UI_SERVICE}" \
+            --region "${REGION}" \
+            --format='value(status.url)')"
+          echo "FLOWTAXI_UI_URL=${UI_URL}" >> "${GITHUB_ENV}"
+
+      - name: Smoke test UI
+        run: |
+          curl --fail --show-error --silent --retry 6 --retry-delay 10 --retry-all-errors \
+            "${FLOWTAXI_UI_URL}/"
+
+      - name: Deployment summary
+        run: |
+          {
+            echo "### FlowTaxi deployment"
+            echo ""
+            echo "- API: ${FLOWTAXI_API_URL}"
+            echo "- API docs: ${FLOWTAXI_API_URL}/docs"
+            echo "- UI: ${FLOWTAXI_UI_URL}"
+          } >> "${GITHUB_STEP_SUMMARY}"
