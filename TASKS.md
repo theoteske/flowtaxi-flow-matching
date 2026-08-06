@@ -58,17 +58,17 @@ Status legend:
 
 ## Phase 4 — API Serving
 
-- [ ] Implement settings.
+- [x] Implement settings.
 - [x] Implement coordinate normalizer.
 - [x] Implement model registry.
 - [x] Implement serving schemas.
-- [ ] Implement FastAPI app factory and lifespan.
-- [ ] Implement `/health`.
-- [ ] Implement `/ready`.
-- [ ] Implement `/api/v1/metadata`.
-- [ ] Implement `/api/v1/generate`.
-- [ ] Implement `/api/v1/reference`.
-- [ ] Add API contract tests.
+- [x] Implement FastAPI app factory and lifespan.
+- [x] Implement `/health`.
+- [x] Implement `/ready`.
+- [x] Implement `/api/v1/metadata`.
+- [x] Implement `/api/v1/generate`.
+- [x] Implement `/api/v1/reference`.
+- [x] Add API contract tests.
 
 ## Phase 5 — Streamlit UI
 

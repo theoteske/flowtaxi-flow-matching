@@ -112,6 +112,7 @@ module = [
     "scipy.*",
     "pyarrow.*",
     "pandas.*",
+    "prometheus_fastapi_instrumentator.*",
 ]
 ignore_missing_imports = true
 
