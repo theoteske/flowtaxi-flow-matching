@@ -1,0 +1,49 @@
+# VCS and local metadata
+.git
+.github
+.gitignore
+
+# Local environments and caches
+.env
+.env.*
+!.env.example
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Tool caches/state
+.dvc/cache
+.dvc/tmp
+.dvc/config.local
+wandb/
+.antigravity/cache
+.antigravity/tmp
+.antigravity/state
+.antigravity/logs
+.antigravity/settings.local.json
+
+# Data and generated outputs
+data
+reports
+docs
+tests
+
+# Build artifacts
+dist
+build
+*.egg-info
+*.tar
+*.tar.gz
+*.zip
+
+# Important:
+# Do NOT ignore models/production.
+# The deploy workflow runs `dvc pull -r gcsremote models/production`
+# before building the API image, so production model artifacts must be
+# available in the Docker build context.
