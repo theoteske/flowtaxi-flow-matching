@@ -19,6 +19,7 @@ env:
   API_SERVICE: flowtaxi-api
   UI_SERVICE: flowtaxi-ui
   PYTHON_VERSION: "3.11"
+  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: "true"
 
 jobs:
   deploy:
