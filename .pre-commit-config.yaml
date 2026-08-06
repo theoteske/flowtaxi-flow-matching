@@ -27,10 +27,13 @@ repos:
     hooks:
       - id: dvc-pre-commit
         stages: [pre-commit]
+        additional_dependencies: ["dvc[gs]"]
       - id: dvc-pre-push
         stages: [pre-push]
+        additional_dependencies: ["dvc[gs]"]
       - id: dvc-post-checkout
         stages: [post-checkout]
+        additional_dependencies: ["dvc[gs]"]
 
   - repo: local
     hooks:
