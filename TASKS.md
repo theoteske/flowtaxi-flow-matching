@@ -82,14 +82,14 @@ Status legend:
 
 ## Phase 6 — Docker, CI/CD, Deployment
 
-- [ ] Add API Dockerfile.
-- [ ] Add Streamlit Dockerfile.
-- [ ] Add Docker Compose.
-- [ ] Add deploy workflow.
-- [ ] Configure GCP Artifact Registry.
-- [ ] Configure Workload Identity Federation.
-- [ ] Deploy API to Cloud Run.
-- [ ] Deploy UI to Cloud Run.
+- [x] Add API Dockerfile.
+- [x] Add Streamlit Dockerfile.
+- [x] Add Docker Compose.
+- [x] Add deploy workflow.
+- [x] Configure GCP Artifact Registry.
+- [x] Configure Workload Identity Federation.
+- [x] Deploy API to Cloud Run.
+- [x] Deploy UI to Cloud Run.
 - [ ] Run smoke tests.
 - [ ] Benchmark latency.
 
