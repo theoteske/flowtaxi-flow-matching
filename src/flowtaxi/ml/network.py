@@ -181,6 +181,7 @@ class ConditionalVectorFieldMLP(nn.Module):
         x: torch.Tensor,
         t: torch.Tensor,
         condition: torch.Tensor,
+        cond_emb: torch.Tensor | None = None,
     ) -> torch.Tensor:
         if x.ndim != 2 or x.shape[1] != self.data_dim:
             raise ValueError(f"Expected x shape (batch, {self.data_dim}), got {tuple(x.shape)}")
@@ -195,7 +196,8 @@ class ConditionalVectorFieldMLP(nn.Module):
             raise ValueError("x, t, and condition must have the same batch size.")
 
         t_emb = self.time_embedding(t)
-        cond_emb = self.condition_embedding(condition)
+        if cond_emb is None:
+            cond_emb = self.condition_embedding(condition)
         x_fourier = self.fourier(x)
 
         h = self.input(torch.cat([x, x_fourier, t_emb, cond_emb], dim=-1))

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import time
-from typing import Annotated
+from typing import Annotated, cast
 
 import numpy as np
 import torch
@@ -119,11 +119,10 @@ def generate(payload: GenerateRequest, request: Request) -> GenerateResponse:
             bundle.normalizer.normalized_to_lonlat(trajectory_norm.numpy()),
             dtype=np.float64,
         )
-        trajectory_lonlat = np.round(trajectory_lonlat, decimals=6)
-
-        trajectory_points: list[list[tuple[float, float]]] = [
-            [(float(pt[0]), float(pt[1])) for pt in frame] for frame in trajectory_lonlat
-        ]
+        trajectory_points = cast(
+            list[list[tuple[float, float]]],
+            np.round(trajectory_lonlat, decimals=6).tolist(),
+        )
 
     except RuntimeError as exc:
         if "out of memory" in str(exc).lower():
@@ -173,9 +172,10 @@ def reference(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
     points = np.asarray(points, dtype=np.float64)
-    points = np.round(points, decimals=6)
-
-    ref_points: list[tuple[float, float]] = [(float(pt[0]), float(pt[1])) for pt in points]
+    ref_points = cast(
+        list[tuple[float, float]],
+        np.round(points, decimals=6).tolist(),
+    )
 
     return ReferenceResponse(
         dataset=DatasetName.NYC_TAXI_MANHATTAN_WEEKDAY,

@@ -26,8 +26,15 @@ def _velocity(
     x: torch.Tensor,
     t: torch.Tensor,
     condition: torch.Tensor,
+    cond_emb: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    output = model(x, t, condition)
+    if cond_emb is not None:
+        try:
+            output = model(x, t, condition, cond_emb=cond_emb)
+        except TypeError:
+            output = model(x, t, condition)
+    else:
+        output = model(x, t, condition)
 
     if not isinstance(output, torch.Tensor):
         raise TypeError("Vector field model must return a torch.Tensor.")
@@ -46,8 +53,9 @@ def _euler_step(
     t: float,
     dt: float,
     condition: torch.Tensor,
+    cond_emb: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    return x + dt * _velocity(model, x, _time_tensor(x, t), condition)
+    return x + dt * _velocity(model, x, _time_tensor(x, t), condition, cond_emb=cond_emb)
 
 
 def _midpoint_step(
@@ -56,10 +64,11 @@ def _midpoint_step(
     t: float,
     dt: float,
     condition: torch.Tensor,
+    cond_emb: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    k1 = _velocity(model, x, _time_tensor(x, t), condition)
+    k1 = _velocity(model, x, _time_tensor(x, t), condition, cond_emb=cond_emb)
     x_mid = x + 0.5 * dt * k1
-    k2 = _velocity(model, x_mid, _time_tensor(x, t + 0.5 * dt), condition)
+    k2 = _velocity(model, x_mid, _time_tensor(x, t + 0.5 * dt), condition, cond_emb=cond_emb)
     return x + dt * k2
 
 
@@ -69,11 +78,16 @@ def _rk4_step(
     t: float,
     dt: float,
     condition: torch.Tensor,
+    cond_emb: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    k1 = _velocity(model, x, _time_tensor(x, t), condition)
-    k2 = _velocity(model, x + 0.5 * dt * k1, _time_tensor(x, t + 0.5 * dt), condition)
-    k3 = _velocity(model, x + 0.5 * dt * k2, _time_tensor(x, t + 0.5 * dt), condition)
-    k4 = _velocity(model, x + dt * k3, _time_tensor(x, t + dt), condition)
+    k1 = _velocity(model, x, _time_tensor(x, t), condition, cond_emb=cond_emb)
+    k2 = _velocity(
+        model, x + 0.5 * dt * k1, _time_tensor(x, t + 0.5 * dt), condition, cond_emb=cond_emb
+    )
+    k3 = _velocity(
+        model, x + 0.5 * dt * k2, _time_tensor(x, t + 0.5 * dt), condition, cond_emb=cond_emb
+    )
+    k4 = _velocity(model, x + dt * k3, _time_tensor(x, t + dt), condition, cond_emb=cond_emb)
 
     return x + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
 
@@ -138,6 +152,13 @@ def solve_flow_ode(
 
     condition = condition.to(device=device, dtype=x.dtype)
 
+    cond_emb: torch.Tensor | None = None
+    if hasattr(model, "condition_embedding") and callable(model.condition_embedding):
+        try:
+            cond_emb = model.condition_embedding(condition)
+        except Exception:
+            cond_emb = None
+
     dt = 1.0 / steps
     trajectory: list[torch.Tensor] = [x.detach().cpu()]
 
@@ -145,11 +166,11 @@ def solve_flow_ode(
         t = step * dt
 
         if solver_name == SolverName.EULER:
-            x = _euler_step(model, x, t, dt, condition)
+            x = _euler_step(model, x, t, dt, condition, cond_emb=cond_emb)
         elif solver_name == SolverName.MIDPOINT:
-            x = _midpoint_step(model, x, t, dt, condition)
+            x = _midpoint_step(model, x, t, dt, condition, cond_emb=cond_emb)
         elif solver_name == SolverName.RK4:
-            x = _rk4_step(model, x, t, dt, condition)
+            x = _rk4_step(model, x, t, dt, condition, cond_emb=cond_emb)
         else:
             raise ValueError(f"Unsupported solver: {solver_name}")
 
