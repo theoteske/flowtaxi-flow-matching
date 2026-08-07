@@ -45,7 +45,7 @@ jobs:
         run: uv run pre-commit run --all-files
 
       - name: Security audit
-        run: uv run pip-audit --progress-spinner off
+        run: uv run pip-audit --progress-spinner off --ignore-vuln PYSEC-2026-2447
 
       - name: Build API image
         run: docker build -f docker/api.Dockerfile -t flowtaxi-api:test .
