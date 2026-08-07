@@ -90,8 +90,8 @@ Status legend:
 - [x] Configure Workload Identity Federation.
 - [x] Deploy API to Cloud Run.
 - [x] Deploy UI to Cloud Run.
-- [ ] Run smoke tests.
-- [ ] Benchmark latency.
+- [x] Run smoke tests.
+- [x] Benchmark latency.
 
 ## Phase 7 — Portfolio Polish
 

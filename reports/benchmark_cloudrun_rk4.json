@@ -1,0 +1,20 @@
+{
+  "api_url": "https://flowtaxi-api-yzh4w34xtq-uc.a.run.app",
+  "error_rate": 0.0,
+  "failed_requests": 0,
+  "label": "Cloud Run CPU",
+  "max_latency_ms": 35602.28,
+  "mean_latency_ms": 31797.66,
+  "min_latency_ms": 26114.54,
+  "p50_latency_ms": 32494.44,
+  "p95_latency_ms": 35357.04,
+  "payload": {
+    "n_samples": 800,
+    "solver": "rk4",
+    "steps": 64,
+    "target_hour": 18,
+    "trajectory_stride": 2
+  },
+  "requests": 20,
+  "successful_requests": 20
+}
