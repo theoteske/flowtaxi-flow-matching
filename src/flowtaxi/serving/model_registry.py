@@ -3,7 +3,6 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import warnings
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
@@ -153,30 +152,15 @@ class ModelBundle:
         if not isinstance(model_config, dict):
             raise ValueError("metadata.json must contain object field 'model_config'.")
 
-        base_model = ConditionalVectorFieldMLP(**cast(dict[str, Any], model_config))
+        model = ConditionalVectorFieldMLP(**cast(dict[str, Any], model_config))
 
         state_dict = load_file(str(model_path), device="cpu")
-        base_model.load_state_dict(state_dict, strict=True)
-        base_model.to(device=device)
-        base_model.eval()
+        model.load_state_dict(state_dict, strict=True)
+        model.to(device=device)
+        model.eval()
 
-        for parameter in base_model.parameters():
+        for parameter in model.parameters():
             parameter.requires_grad_(False)
-
-        dummy_x = torch.zeros((1, base_model.data_dim), dtype=torch.float32, device=device)
-        dummy_t = torch.zeros((1, 1), dtype=torch.float32, device=device)
-        dummy_c = torch.zeros((1, base_model.condition_dim), dtype=torch.float32, device=device)
-
-        serving_model: nn.Module = base_model
-        tracer_warning = getattr(torch.jit, "TracerWarning", Warning)
-
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", category=tracer_warning)
-            traced = torch.jit.trace(base_model, (dummy_x, dummy_t, dummy_c))  # type: ignore[no-untyped-call]
-            try:
-                serving_model = cast(nn.Module, torch.jit.optimize_for_inference(traced))
-            except Exception:
-                serving_model = cast(nn.Module, traced)
 
         normalizer = CoordinateNormalizer.load(normalizer_path)
         reference_by_hour = _load_reference_points(reference_path)
@@ -186,7 +170,7 @@ class ModelBundle:
         metadata["normalizer_sha256"] = actual_normalizer_sha
 
         return cls(
-            model=serving_model,
+            model=model,
             normalizer=normalizer,
             metadata=metadata,
             reference_by_hour=reference_by_hour,
