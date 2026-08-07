@@ -48,7 +48,7 @@ jobs:
 
       - name: Pull production model artifacts
         run: |
-          uv run dvc pull -r gcsremote models/production
+          uv run dvc pull -r gcsremote models/production/model.safetensors models/production/metadata.json models/production/normalizer.json models/production/reference_points.parquet
           test -s models/production/model.safetensors
           test -s models/production/metadata.json
           test -s models/production/normalizer.json
