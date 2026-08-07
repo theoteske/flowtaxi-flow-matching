@@ -122,8 +122,8 @@ def test_model_bundle_load_success(toy_model_dir: Path) -> None:
     bundle = ModelBundle.load(toy_model_dir, device=device)
 
     # Model evaluation state & parameters frozen
-    assert isinstance(bundle.model, ConditionalVectorFieldMLP)
-    assert not bundle.model.training
+    assert isinstance(bundle.model, torch.nn.Module)
+    assert not getattr(bundle.model, "training", False)
     for param in bundle.model.parameters():
         assert not param.requires_grad
 

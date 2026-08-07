@@ -82,7 +82,7 @@ def metadata(request: Request) -> MetadataResponse:
         defaults={
             "target_hour": 18,
             "solver": "midpoint",
-            "steps": 48,
+            "steps": 32,
             "n_samples": 800,
             "trajectory_stride": 2,
         },

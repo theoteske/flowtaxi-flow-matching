@@ -35,7 +35,7 @@ class GenerateRequest(BaseModel):
 
     solver: SolverName = SolverName.MIDPOINT
     n_samples: int = Field(default=800, ge=50, le=2_000)
-    steps: int = Field(default=48, ge=8, le=256)
+    steps: int = Field(default=32, ge=8, le=256)
     trajectory_stride: int = Field(default=2, ge=1, le=16)
 
     seed: int | None = Field(default=None, ge=0, le=2_147_483_647)

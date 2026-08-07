@@ -53,7 +53,7 @@ train:
 
 sample:
   default_solver: midpoint
-  default_steps: 48
+  default_steps: 32
   high_quality_solver: rk4
   high_quality_steps: 64
   n_eval_samples_per_hour: 10000

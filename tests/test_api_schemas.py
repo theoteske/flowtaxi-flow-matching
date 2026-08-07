@@ -43,7 +43,7 @@ def test_generate_request_defaults() -> None:
     assert req.target_hour == 18
     assert req.solver == SolverName.MIDPOINT
     assert req.n_samples == 800
-    assert req.steps == 48
+    assert req.steps == 32
     assert req.trajectory_stride == 2
     assert req.seed is None
 

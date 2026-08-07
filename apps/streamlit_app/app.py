@@ -245,7 +245,7 @@ def main() -> None:
 
             if quality == "Fast":
                 solver = "midpoint" if "midpoint" in solvers else solvers[0]
-                steps = min(48, max_steps)
+                steps = min(32, max_steps)
                 st.caption(f"Preset: `{solver}` solver, `{steps}` ODE steps.")
             elif quality == "High quality":
                 solver = "rk4" if "rk4" in solvers else solvers[0]
