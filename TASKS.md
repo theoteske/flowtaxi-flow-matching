@@ -20,7 +20,7 @@ Status legend:
 - [x] Add pre-commit config.
 - [x] Add Makefile.
 - [x] Initialize DVC.
-- [ ] Add initial CI workflow.
+- [x] Add initial CI workflow.
 
 ## Phase 1 — Data Pipeline
 
@@ -95,12 +95,12 @@ Status legend:
 
 ## Phase 7 — Portfolio Polish
 
-- [ ] Finalize README.
-- [ ] Add model card.
-- [ ] Add data card.
-- [ ] Add demo GIF.
-- [ ] Add W&B report link.
-- [ ] Add live demo link.
-- [ ] Add API docs link.
-- [ ] Fill real metric tables.
-- [ ] Fill real latency tables.
+- [x] Finalize README.
+- [x] Add model card.
+- [x] Add data card.
+- [x] Add demo GIF.
+- [x] Add W&B report link.
+- [x] Add live demo link.
+- [x] Add API docs link.
+- [x] Fill real metric tables.
+- [x] Fill real latency tables.
