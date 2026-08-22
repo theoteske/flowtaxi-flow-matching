@@ -152,3 +152,23 @@ uv run pre-commit run --all-files
 - 📄 **[Model Card](docs/model_card.md)**: Deep dive into the Flow Matching architecture, Spatial Fourier Features, loss function, evaluation metrics, and model safety (`safetensors`, SHA256 integrity validation).
 - 📄 **[Data Card](docs/data_card.md)**: Details on the NYC TLC January 2010 Yellow Taxi dataset, coordinate projection, temporal splitting, normalizer fitting, and usage disclaimers.
 - 📄 **[Architecture Specs](docs/architecture.md)**: Comprehensive breakdown of monorepo layer boundaries, FastAPI lifespan state, and client-side UI slider architecture.
+
+---
+
+## 8. Future Work & Roadmap
+
+As specified in [`PRD.md`](PRD.md) and tracked in [`TASKS.md`](TASKS.md), planned future improvements for FlowTaxi are organized into three modular phases:
+
+1. **Hour-Grouped Chunked Minibatch OT-CFM**:
+   - Upgrade standard Independent Continuous Flow Matching (CFM) to Minibatch Optimal Transport Flow Matching (OT-CFM).
+   - Group target samples by weekday hour (`ot_group_by_hour`) prior to optimal transport coupling to align source noise with destination locations more effectively.
+   - Implement deterministic chunking (`ot_max_group_size=256`) using exact Hungarian matching (with lazy SciPy import) and a deterministic greedy fallback.
+
+2. **Adaptive ODE Solver Support (`dopri5`)**:
+   - Extend the neural ODE solver suite (`euler`, `midpoint`, `rk4`) with Dormand-Prince 4(5) adaptive step-size integration (`dopri5`).
+   - Add configurable adaptive tolerances (`atol`, `rtol`, `max_adaptive_steps`) to FastAPI serving schemas and custom Streamlit UI controls.
+   - Track and expose solver runtime statistics, including Number of Function Evaluations (NFE) as well as accepted/rejected internal steps.
+
+3. **Solver Pareto Benchmarking & UI Asset Export**:
+   - Introduce a local benchmarking pipeline (`scripts/benchmark_solvers.py`) to measure latency versus distributional quality tradeoffs (SWD, H3 JSD, and Hotspot Recall) across solvers, step counts, and model checkpoints.
+   - Support optional lightweight export of Pareto curve charts and benchmark tables directly into the Streamlit frontend for technical inspection.
