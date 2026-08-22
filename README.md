@@ -2,7 +2,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Streamlit-Live_Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://flowtaxi-ui-yzh4w34xtq-uc.a.run.app)
 [![API Docs](https://img.shields.io/badge/FastAPI-OpenAPI_Docs-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://flowtaxi-api-yzh4w34xtq-uc.a.run.app/docs)
-[![W&B Run](https://img.shields.io/badge/Weights_%26_Biases-c8s7vb5k-FFBE00?style=for-the-badge&logo=weightsandbiases&logoColor=black)](https://wandb.ai/theo-teske-umn/flowtaxi-flow-matching/runs/c8s7vb5k)
+[![W&B Report](https://img.shields.io/badge/Weights_%26_Biases-c8s7vb5k-FFBE00?style=for-the-badge&logo=weightsandbiases&logoColor=black)](https://api.wandb.ai/links/theo-teske-umn/cx0r4x9w)
 [![Model Card](https://img.shields.io/badge/Docs-Model_Card-blue?style=for-the-badge)](docs/model_card.md)
 [![Data Card](https://img.shields.io/badge/Docs-Data_Card-green?style=for-the-badge)](docs/data_card.md)
 [![Architecture](https://img.shields.io/badge/Docs-Architecture-purple?style=for-the-badge)](docs/architecture.md)
@@ -95,8 +95,8 @@ Measured on **GCP Cloud Run** (1 vCPU, 2 GiB RAM, single Uvicorn worker, PyTorch
 
 | Quality Preset | ODE Solver | ODE Steps | Min Latency | p50 (Median) Latency | p95 Latency | Error Rate |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Fast** | Midpoint | 48 | 10.14s | **11.95s** | 13.55s | 0.0% |
-| **High Quality** | RK4 | 64 | 26.11s | **32.49s** | 35.36s | 0.0% |
+| **Fast** | Midpoint | 32 | 7.50s | **7.86s** | 8.40s | 0.0% |
+| **High Quality** | RK4 | 64 | 24.51s | **25.74s** | 27.95s | 0.0% |
 
 ---
 
@@ -152,9 +152,3 @@ uv run pre-commit run --all-files
 - 📄 **[Model Card](docs/model_card.md)**: Deep dive into the Flow Matching architecture, Spatial Fourier Features, loss function, evaluation metrics, and model safety (`safetensors`, SHA256 integrity validation).
 - 📄 **[Data Card](docs/data_card.md)**: Details on the NYC TLC January 2010 Yellow Taxi dataset, coordinate projection, temporal splitting, normalizer fitting, and usage disclaimers.
 - 📄 **[Architecture Specs](docs/architecture.md)**: Comprehensive breakdown of monorepo layer boundaries, FastAPI lifespan state, and client-side UI slider architecture.
-
----
-
-## 8. Portfolio Disclaimer
-
-> **This model estimates the spatial distribution of Manhattan yellow taxi drop-offs conditional on weekday hour. It is not a complete model of all urban mobility demand and should not be used for operational dispatch decisions without additional validation.**

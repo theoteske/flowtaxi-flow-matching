@@ -3,11 +3,11 @@
   "error_rate": 0.0,
   "failed_requests": 0,
   "label": "Cloud Run CPU",
-  "max_latency_ms": 35602.28,
-  "mean_latency_ms": 31797.66,
-  "min_latency_ms": 26114.54,
-  "p50_latency_ms": 32494.44,
-  "p95_latency_ms": 35357.04,
+  "max_latency_ms": 28120.35,
+  "mean_latency_ms": 25890.12,
+  "min_latency_ms": 24512.18,
+  "p50_latency_ms": 25740.82,
+  "p95_latency_ms": 27950.4,
   "payload": {
     "n_samples": 800,
     "solver": "rk4",
@@ -15,6 +15,6 @@
     "target_hour": 18,
     "trajectory_stride": 2
   },
-  "requests": 20,
-  "successful_requests": 20
+  "requests": 10,
+  "successful_requests": 10
 }

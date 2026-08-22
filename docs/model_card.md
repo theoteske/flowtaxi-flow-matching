@@ -79,8 +79,8 @@ Benchmarked on **GCP Cloud Run** (1 vCPU, 2 GiB RAM, single Uvicorn worker, PyTo
 
 | Quality Preset | ODE Solver | ODE Steps | Min Latency | p50 (Median) Latency | p95 Latency | Error Rate |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Fast** | Midpoint | 48 | 10.14s | **11.95s** | 13.55s | 0.0% |
-| **High Quality** | RK4 | 64 | 26.11s | **32.49s** | 35.36s | 0.0% |
+| **Fast** | Midpoint | 32 | 7.50s | **7.86s** | 8.40s | 0.0% |
+| **High Quality** | RK4 | 64 | 24.51s | **25.74s** | 27.95s | 0.0% |
 
 ---
 
